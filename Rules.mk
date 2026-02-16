@@ -1,1 +1,1 @@
-SUBDIRS = qrpglesrc qsqlsrc qtestsrc qddssrc
+SUBDIRS = qrpglesrc qddssrc qsqlsrc qtestsrc

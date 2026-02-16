@@ -8,8 +8,11 @@
   "objlib": "&CURLIB",
   "preUsrlibl": [
     "&CURLIB",
-    "RPGUNIT",
-    "QDEVTOOLS"
+    "RPGUNIT"
   ],
-  "buildCommand": "/QOpenSys/pkgs/bin/gmake BIN_LIB=&CURLIB"
+  "buildCommand": "makei build",
+  "compileCommand": "makei compile -f {filename}",
+  "postUsrlibl": [
+    "QDEVTOOLS"
+  ]
 }

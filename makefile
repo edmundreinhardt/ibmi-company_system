@@ -110,3 +110,20 @@ $(PREPATH)/EMPDET.SRVPGM: qrpglesrc/empdet.bnd
 
 
 
+%.rpgleinc: qrpgleref/%.rpgleinc
+	@touch $@
+
+## Test Rules
+
+%.test.sqlrpgle: qtestsrc/%.test.sqlrpgle
+	system -s "CHGATR OBJ('$<') ATR(*CCSID) VALUE(1252)"
+	liblist -a $(LIBLIST);\
+	system "RUCRTRPG TSTPGM($(BIN_LIB)/$*) SRCSTMF('$<') COPTION(*EVENTF) DBGVIEW(*SOURCE) POPTION(*EVENTF) COMPILEOPT('OPTION(*EVENTF)')"
+	@touch $@
+
+test: empdet.test.sqlrpgle
+	@echo "Running RPGUnit tests..."
+	liblist -a $(LIBLIST);\
+	system "RUCALLTST $(BIN_LIB)/TEMPDET"
+
+.PHONY: test

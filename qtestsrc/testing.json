@@ -1,11 +1,41 @@
 {
-    "rpgunit": {
-        "rucrtrpg": {
+    "RPGUnit": {
+        "RUCRTRPG": {
             "tgtCcsid": "*JOB",
             "dbgView": "*SOURCE",
             "rpgPpOpt": "*LVL2",
             "cOption": [
                 "*EVENTF"
+            ],
+            "compileOpt": "*LVL2"
+        }
+    },
+    "libraryList": [
+        "QDEVTOOLS",
+        "COMPSYS_ER"
+    ],
+    "tests": [
+        {
+            "name": "Employee Detail Module Tests",
+            "program": "TEMPDET",
+            "library": "COMPSYS_ER",
+            "description": "Comprehensive unit tests for empdet service module procedures"
+        }
+    ],
+    "testSuites": {
+        "empdet": {
+            "description": "Tests for empdet.sqlrpgle service module",
+            "tests": [
+                "test_getEmployeeDetail_found",
+                "test_getEmployeeDetail_notFound",
+                "test_getEmployeeDetail_nameFormatting",
+                "test_getEmployeeDetail_netIncomeCalculation",
+                "test_getDeptDetail_found",
+                "test_getDeptDetail_notFound",
+                "test_getDeptDetail_singleEmployee",
+                "test_getDeptDetail_locationHandling",
+                "test_getDeptDetail_nameFormatting",
+                "test_integration_employeeAndDepartment"
             ]
         }
     },
